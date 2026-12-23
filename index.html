@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fridge Patrol — Food Expiry Tracker App for Fridge, Freezer &amp; Pantry</title>
+<meta name="description" content="Fridge Patrol is a food expiry tracker app for iPhone and Android. Track fridge, freezer, and pantry food by expiration date, get expiry alerts before food goes bad, and stop wasting groceries. Free waitlist open now.">
+<meta name="keywords" content="food expiry tracker app, expiration date tracker, fridge inventory app, pantry tracker app, food waste app, ZWILLING Fresh & Save alternative, grocery expiry reminder">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fridgepatrol.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fridge Patrol">
+<meta property="og:title" content="Fridge Patrol — Food Expiry Tracker App for Fridge, Freezer &amp; Pantry">
+<meta property="og:description" content="Track everything in your fridge, freezer, and pantry by expiry date. Get alerts before food goes bad and eat what you bought, in the order it expires. Join the free waitlist.">
+<meta property="og:url" content="https://fridgepatrol.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fridge Patrol — Food Expiry Tracker App">
+<meta name="twitter:description" content="Fridge, freezer, and pantry expiry tracking with alerts that are never paywalled. Coming soon to iPhone and Android — join the waitlist.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Fridge Patrol",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": ["iOS", "Android"],
+      "author": { "@type": "Organization", "name": "LILLOS LTD" },
+      "description": "Food expiry tracker app for fridge, freezer, and pantry. Track expiration dates, get expiry alerts before food goes bad, and cut food waste.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free up to 100 items with expiry alerts; paid plans $19.99/year, $2.99/month, or $39.99 lifetime. Planned launch pricing." }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "When does Fridge Patrol launch?", "acceptedAnswer": { "@type": "Answer", "text": "We're building now and testing privately first. Waitlist members get the launch-day email the moment it's live on the App Store and Google Play — and first dibs on early test builds before that." } },
+        { "@type": "Question", "name": "What does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Free covers up to 100 items, expiry alerts, 2-member household sharing, and CSV import/export. Paid is $19.99/year, $2.99/month, or $39.99 once for lifetime — unlimited items, larger households, and savings stats. The price is published here and in the store listing." } },
+        { "@type": "Question", "name": "My current app is shutting down. Can I move my list?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — that's exactly why CSV import and paste-a-list import ship in version one, free. If your old app has no export, paste the list or re-scan your shelves with batch mode; your dates come with you either way." } },
+        { "@type": "Question", "name": "Does a barcode scan know the expiry date?", "acceptedAnswer": { "@type": "Answer", "text": "No app can — barcodes identify the product, not the date printed on your pack. Fridge Patrol makes the date one tap with smart defaults by category and location, clearly marked “estimated” until you confirm the real date." } },
+        { "@type": "Question", "name": "Which phones does it run on?", "acceptedAnswer": { "@type": "Answer", "text": "iPhone and Android, on one shared household list. It's built by LILLOS LTD, the same small studio behind Quad Browser and Lucky Hearts." } },
+        { "@type": "Question", "name": "Can Fridge Patrol tell me if food is safe to eat?", "acceptedAnswer": { "@type": "Answer", "text": "No. Fridge Patrol tracks the dates you enter — it does not inspect, test, or guarantee the safety of any food. When in doubt, throw it out." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#141414; --panel2:#1c1c1c; --line:#2a2a2a;
+    --text:#f5f2ec; --muted:#b8b2a6; --accent:#ffb03a; --accent2:#ff7847;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;margin:.35em 0 .5em}
+  h2{font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.2;margin-bottom:.5em}
+  h3{font-size:1.1rem;margin-bottom:.35em}
+  p{color:var(--muted)}
+  section{padding:64px 0}
+  /* HERO */
+  .hero{padding:72px 0 56px;background:radial-gradient(1100px 480px at 85% -10%,rgba(255,176,58,.16),transparent 60%),radial-gradient(800px 400px at 0% 110%,rgba(255,120,71,.10),transparent 60%),#0a0a0a}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  .hero-art{border-radius:var(--radius);min-height:340px;background:linear-gradient(150deg,#3a2c17 0%,#191410 45%,#0d0f14 100%);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+  .hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 30% 20%,rgba(255,214,140,.35),transparent 65%),radial-gradient(500px 300px at 80% 90%,rgba(120,170,255,.18),transparent 60%)}
+  .hero-art figcaption{position:relative;padding:18px;color:#e9e2d4;font-size:.85rem;background:linear-gradient(transparent,rgba(0,0,0,.65));width:100%}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card .card-title{color:var(--text);font-weight:700;margin-bottom:4px}
+  form.waitlist{display:grid;gap:10px;margin-top:14px}
+  form.waitlist label{font-size:.85rem;color:var(--text);font-weight:600}
+  form.waitlist input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d0d0d;color:var(--text);font-size:1rem}
+  form.waitlist button{padding:13px 18px;border:0;border-radius:10px;background:var(--accent);color:#171106;font-weight:800;font-size:1rem;cursor:pointer}
+  form.waitlist button:hover{background:#ffc063}
+  .micro{font-size:.8rem;color:var(--muted)}
+  .status-line{margin-top:10px;font-size:.9rem;color:var(--accent)}
+  .send-panel{display:none;margin-top:14px;border:1px dashed var(--accent);border-radius:12px;padding:14px;background:#171207}
+  .send-panel p{color:var(--text);font-size:.92rem;margin-bottom:10px}
+  .send-panel a{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--accent);color:#171106;font-weight:800;text-decoration:none}
+  .err{display:none;color:#ff8f8f;font-size:.88rem}
+  /* PHONE MOCK */
+  .phone{background:#101216;border:1px solid var(--line);border-radius:26px;padding:18px;max-width:340px;margin:26px auto 0}
+  .phone .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .phone .p-title{font-weight:800;color:var(--text)}
+  .phone .p-badge{background:var(--accent);color:#171106;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800}
+  .phone .p-sub{font-size:.8rem;color:var(--muted);margin-bottom:12px}
+  .phone .item{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;background:#171a1f;margin-bottom:7px;font-size:.86rem}
+  .phone .item b{color:var(--text);font-weight:600}
+  .phone .item span{color:var(--muted);white-space:nowrap}
+  .phone .item .today{color:var(--accent2);font-weight:700}
+  .phone .p-foot{font-size:.8rem;color:var(--muted);text-align:center;padding-top:4px}
+  /* STAT */
+  .stat-num{font-size:clamp(3rem,8vw,5rem);font-weight:900;color:var(--accent);line-height:1}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cols2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:820px){.cols3,.cols2{grid-template-columns:1fr}}
+  .step-num{display:inline-block;background:var(--accent);color:#171106;font-weight:900;border-radius:999px;width:30px;height:30px;line-height:30px;text-align:center;margin-bottom:10px}
+  ul.ticks{list-style:none}
+  ul.ticks li{padding:6px 0 6px 26px;position:relative;color:var(--muted)}
+  ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.price-grid{grid-template-columns:1fr}}
+  .price{font-size:2rem;font-weight:900;color:var(--text)}
+  .note{font-size:.88rem;border-left:3px solid var(--accent);padding:10px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:18px 0}
+  details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--panel)}
+  summary{cursor:pointer;font-weight:700;color:var(--text)}
+  details p{margin-top:8px}
+  .phrases{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .phrases span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-size:.88rem;color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:44px 0 60px}
+  footer p{font-size:.85rem;margin-bottom:12px}
+  footer .f-line1{color:var(--text);font-weight:700;font-size:.95rem}
+  .disc-grid{display:grid;gap:16px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Fridge Patrol</div>
+        <h1>Aren’t you tired of smelling stuff to check if it’s bad?</h1>
+        <p>Fridge Patrol is a food expiry tracker app that follows everything in your fridge, freezer, and pantry by expiration date — so food gets eaten instead of discovered, fuzzy, three weeks too late.</p>
+        <div class="card" style="margin-top:22px">
+          <div class="card-title">Coming soon to iPhone &amp; Android</div>
+          <p>Join the waitlist for the launch invite and first shot at early test builds.</p>
+          <form class="waitlist" data-source="general" novalidate>
+            <div>
+              <label for="name-hero">First name (optional)</label>
+              <input id="name-hero" name="name" type="text" placeholder="What should we call you?" autocomplete="given-name">
+            </div>
+            <div>
+              <label for="email-hero">Email</label>
+              <input id="email-hero" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="err"></div>
+            <button type="submit">Join the waitlist</button>
+            <div class="micro">One email at launch, plus an early-access invite if a test spot opens. No spam, no selling your address — unsubscribe anytime.</div>
+            <div class="send-panel">
+              <p><strong>You’re on the list.</strong><br>We’ll email you the day Fridge Patrol hits the App Store and Google Play — and waitlist members get first dibs on early test builds. Tap below to send your signup so we have it:</p>
+              <a class="send-link" href="#">Send my signup</a>
+            </div>
+          </form>
+          <div class="status-line">Be one of the first on the patrol.</div>
+        </div>
+      </div>
+      <figure class="hero-art" role="img" aria-label="Open stainless steel French-door refrigerator stocked with fresh food in a sunlit modern kitchen, with a young girl looking in the crisper drawer full of vegetables, a young boy playing with wooden blocks at the marble island, their mother in the background, and a small dog resting in a dog bed nearby">
+        <figcaption>An open fridge, a busy kitchen — and not one thing in it past its date.</figcaption>
+      </figure>
+    </div>
+
+    <div class="phone" aria-label="Design mockup of the Fridge Patrol Use First list">
+      <div class="p-head"><span class="p-title">Use First</span><span class="p-badge">42 items</span></div>
+      <div class="p-sub">Oldest first — eat in this order</div>
+      <div class="item"><b>Chicken breast</b><span>Fridge — <span class="today">Expires today</span></span></div>
+      <div class="item"><b>Greek yogurt</b><span>Fridge — 2 days left</span></div>
+      <div class="item"><b>Baby spinach</b><span>Fridge — 3 days left</span></div>
+      <div class="item"><b>Ground beef</b><span>Freezer — 5 days left</span></div>
+      <div class="item"><b>Whole milk</b><span>Fridge — 6 days left</span></div>
+      <div class="item"><b>Black beans</b><span>Pantry — 8 months left</span></div>
+      <div class="p-foot">Scan a barcode to add the next shop</div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="stat-num">$728</div>
+    <h2>thrown away, per person, every year</h2>
+    <p>That’s the average value of food wasted per person each year in the U.S. — about $2,913 for a household of four, roughly $56 a week. Most of it isn’t spoiled on arrival; it’s forgotten in the back of the fridge. Fridge Patrol costs $19.99 a year — it pays for itself if it saves one grocery bag a month.</p>
+    <p style="margin-top:10px;font-size:.85rem">Source: EPA April 2025 report, based on USDA data.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:#0e0e0e">
+  <div class="wrap">
+    <h2>Adding an item takes under ten seconds</h2>
+    <div class="cols3">
+      <div class="card">
+        <span class="step-num">1</span>
+        <h3>Scan</h3>
+        <p>Point at the barcode — name and photo fill in from the Open Food Facts database. Damaged label? Type the number, or add it manually.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">2</span>
+        <h3>One-tap date</h3>
+        <p>Quick chips — +3 days, +1 week, +1 month — pre-filled with a smart default: milk in the fridge ≈ a week, chicken in the freezer ≈ six months. Tap once, or pick the printed date.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">3</span>
+        <h3>Eat it in time</h3>
+        <p>It lands on your Use First list, sorted by days left. You get a nudge at 7 days, 2 days, and day-of — and a running tally of what you saved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="wrap">
+    <h2>Built around one list</h2>
+    <div class="cols2">
+      <div class="card">
+        <h3>The Use First list</h3>
+        <p>Your home screen is one list, sorted by what’s expiring soonest — fridge, freezer, and pantry together, color-coded so tonight’s dinner picks itself.</p>
+      </div>
+      <div class="card">
+        <h3>Scan, tap once, done</h3>
+        <p>Scan a barcode and the product fills itself in. The date is one tap: smart chips pre-filled by category and location, labeled “estimated” until you confirm the printed date. Batch mode scans a whole grocery run, then you confirm dates after.</p>
+      </div>
+      <div class="card">
+        <h3>Alerts that are never paywalled</h3>
+        <p>Reminders at 7 days, 2 days, and day-of — or one calm daily digest. Expiry alerts are free for everyone, forever. That’s the whole point of the app.</p>
+      </div>
+      <div class="card">
+        <h3>One pantry inventory list for the household</h3>
+        <p>One shared fridge and pantry inventory for the whole home, across iPhone and Android. Free includes 2-member sharing; one subscription covers the whole household. Solo? No account required to start.</p>
+      </div>
+      <div class="card">
+        <h3>Bring your old list with you</h3>
+        <p>CSV import and paste-a-list import are built into version one, free. Switching from another tracker takes minutes — and free CSV export means your list is always yours to take back out.</p>
+      </div>
+      <div class="card">
+        <h3>Find it near you</h3>
+        <p>Something expired or about to? See the closest stores that typically carry it, with hours and directions — honestly labeled “stock not confirmed” — and send the replacement straight to your grocery list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZWILLING SWITCHER -->
+<section style="background:#0e0e0e">
+  <div class="wrap">
+    <div class="eyebrow">Switching apps?</div>
+    <h2>Losing your expiry app on December 31?</h2>
+    <p>The ZWILLING Fresh &amp; Save app shuts down on December 31, 2026 — and it has no export tool, so your list disappears with it unless you move it. Fridge Patrol was built for exactly this moment: CSV and paste-a-list import ship in version one, free, so your items and their dates come with you.</p>
+    <p style="margin-top:10px">Join the waitlist with the form here — switchers get the import guide and first access when the app opens.</p>
+    <p class="note">Trademark notice: ZWILLING® and Fresh &amp; Save are trademarks of their respective owners. Fridge Patrol is an independent app made by LILLOS LTD and is not affiliated with, endorsed by, or sponsored by ZWILLING or any other app maker named on this page. The December 31, 2026 shutdown date is stated as announced by that app’s maker — check their notices for the latest.</p>
+    <div class="card" style="max-width:560px">
+      <div class="card-title">I’m switching — save my spot</div>
+      <form class="waitlist" data-source="zwilling" novalidate>
+        <div>
+          <label for="name-zw">First name (optional)</label>
+          <input id="name-zw" name="name" type="text" placeholder="What should we call you?" autocomplete="given-name">
+        </div>
+        <div>
+          <label for="email-zw">Email</label>
+          <input id="email-zw" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="err"></div>
+        <button type="submit">Join the waitlist</button>
+        <div class="micro">One email at launch, plus an early-access invite if a test spot opens. No spam, no selling your address — unsubscribe anytime.</div>
+        <div class="send-panel">
+          <p><strong>You’re on the list.</strong><br>We’ll email you the day Fridge Patrol hits the App Store and Google Play — and waitlist members get first dibs on early test builds. Tap below to send your signup so we have it:</p>
+          <a class="send-link" href="#">Send my signup</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="wrap">
+    <h2>Fair pricing, published up front</h2>
+    <p>Half the yearly price of the barcode-only apps — and expiry alerts are never behind the paywall.</p>
+    <p class="note">Planned pricing: Fridge Patrol has not launched yet, so the prices and feature lists on this page are the planned launch terms and may change before release. Final pricing will be shown in the App Store and Google Play listings before you pay anything, and nothing is charged for joining the waitlist.</p>
+    <div class="price-grid">
+      <div class="card">
+        <h3>Free</h3>
+        <div class="price">$0 <span style="font-size:1rem;color:var(--muted)">forever</span></div>
+        <ul class="ticks">
+          <li>Up to 100 active items</li>
+          <li>Expiry alerts — never paywalled</li>
+          <li>2-member household sharing</li>
+          <li>CSV import &amp; export, free</li>
+          <li>Custom locations, incl. Medicine</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Paid</h3>
+        <div class="price">$19.99/year</div>
+        <p style="margin-bottom:8px">or $2.99/month · or $39.99 once, for lifetime</p>
+        <ul class="ticks">
+          <li>Unlimited items</li>
+          <li>Larger households — one subscription covers everyone</li>
+          <li>Waste &amp; savings stats (“You saved $X this month”)</li>
+          <li>Custom alert timing</li>
+          <li>7-day free trial, trial-end reminder, one-tap cancel</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:16px;font-size:.9rem">If your subscription ever lapses, you keep read access to everything you logged. Your inventory is never held hostage.</p>
+  </div>
+</section>
+
+<!-- DISCLAIMERS -->
+<section style="background:#0e0e0e">
+  <div class="wrap">
+    <h2>Warnings &amp; disclaimers — please read</h2>
+    <p style="margin-bottom:20px">Fridge Patrol is a reminder tool. These limits are part of how it works, not fine print to hide behind.</p>
+    <div class="disc-grid">
+      <div class="card">
+        <h3>Food safety — when in doubt, throw it out</h3>
+        <p>Fridge Patrol tracks the dates you enter. It does not inspect, test, or guarantee that any food is safe or unsafe to eat. Expiry, best-by, and use-by dates are the manufacturer’s guidance — food can spoil before its date if it was stored badly, left out, or opened early. Never eat food that looks, smells, or tastes off just because the app shows time left, and follow official food-safety guidance on storage temperatures and handling. This app is not medical, dietary, or food-safety advice.</p>
+      </div>
+      <div class="card">
+        <h3>Dates can be estimates — the printed date wins</h3>
+        <p>Barcodes identify a product; they do not carry the expiry date printed on your pack. Quick-chip dates are estimates based on category and storage location until you confirm the printed date, and they are labeled “estimated” in the app for exactly that reason. If an estimate and the date on the packaging disagree, the packaging is right. A missed or late alert — for example if notifications are off, your phone is dead, or a date was entered wrong — does not make food safe.</p>
+      </div>
+      <div class="card">
+        <h3>Product data comes from a public database</h3>
+        <p>Barcode lookups use Open Food Facts, a free, community-built database. Names, photos, and details can be incomplete, outdated, or wrong for your exact product or country, and some barcodes won’t be found at all. Always check the packaging itself for ingredients, allergens, and dates — never rely on a scan for allergy or ingredient safety.</p>
+      </div>
+      <div class="card">
+        <h3>“Find it near you” does not check shelves</h3>
+        <p>Store results show places that typically carry an item, with hours and directions as provided by the map service — labeled “stock not confirmed” because we do not have live shelf data. A store may be out of stock, may have stopped carrying the item, or may have different hours on holidays. Check with the store before making a special trip.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px">Savings figures (including the $728-per-person statistic above, sourced from the EPA’s April 2025 report based on USDA data) describe average food waste, not a promise of what you personally will save. Your results depend on what you log and what you eat in time.</p>
+  </div>
+</section>
+
+<!-- HOWEVER YOU SEARCHED -->
+<section>
+  <div class="wrap">
+    <h2>However you searched for it, this is the app</h2>
+    <p>People look for this app a dozen different ways. If any of these searches brought you here, you’re in the right place — Fridge Patrol does all of it, in one list.</p>
+    <div class="phrases">
+      <span>food expiry tracker app</span>
+      <span>expiration date tracker</span>
+      <span>fridge inventory app</span>
+      <span>pantry tracker app</span>
+      <span>app to track food expiration dates</span>
+      <span>how to stop food going bad in the fridge</span>
+      <span>food waste app</span>
+      <span>grocery expiry reminder app</span>
+      <span>what’s in my fridge app</span>
+      <span>ZWILLING Fresh &amp; Save alternative</span>
+      <span>fridge organizer app with dates</span>
+      <span>freezer inventory tracker</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:#0e0e0e">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details>
+      <summary>When does Fridge Patrol launch?</summary>
+      <p>We’re building now and testing privately first. Waitlist members get the launch-day email the moment it’s live on the App Store and Google Play — and first dibs on early test builds before that.</p>
+    </details>
+    <details>
+      <summary>What does it cost?</summary>
+      <p>Free covers up to 100 items, expiry alerts, 2-member household sharing, and CSV import/export. Paid is $19.99/year, $2.99/month, or $39.99 once for lifetime — unlimited items, larger households, and savings stats. The price is published here and in the store listing; whatever is free at launch stays free.</p>
+    </details>
+    <details>
+      <summary>My current app is shutting down. Can I move my list?</summary>
+      <p>Yes — that’s exactly why CSV import and paste-a-list import ship in version one, free. If your old app has no export, paste the list or re-scan your shelves with batch mode; your dates come with you either way.</p>
+    </details>
+    <details>
+      <summary>Does a barcode scan know the expiry date?</summary>
+      <p>No app can — barcodes identify the product, not the date printed on your pack. Fridge Patrol makes the date one tap with smart defaults by category and location, clearly marked “estimated” until you confirm the real date. It never silently guesses “today.”</p>
+    </details>
+    <details>
+      <summary>Which phones does it run on?</summary>
+      <p>iPhone and Android, on one shared household list. It’s built by LILLOS LTD, the same small studio behind Quad Browser and Lucky Hearts.</p>
+    </details>
+    <details>
+      <summary>Can Fridge Patrol tell me if food is safe to eat?</summary>
+      <p>No. Fridge Patrol tracks the dates you enter — it does not inspect, test, or guarantee the safety of any food. Expiry, best-by, and use-by dates are the manufacturer’s guidance, not a safety guarantee: food can spoil before its date if it was stored badly, and some food keeps past it. Use your own judgment, follow official food-safety guidance for storage and handling, and when in doubt, throw it out. Fridge Patrol is a reminder tool, not medical, dietary, or food-safety advice.</p>
+    </details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="wrap">
+    <h2>Your next grocery run deserves a patrol.</h2>
+    <p>Join the waitlist today and you’ll be in the first group invited to test Fridge Patrol — and the first to know on launch day.</p>
+    <div class="card" style="max-width:560px;margin-top:22px">
+      <form class="waitlist" data-source="general" novalidate>
+        <div>
+          <label for="name-final">First name (optional)</label>
+          <input id="name-final" name="name" type="text" placeholder="What should we call you?" autocomplete="given-name">
+        </div>
+        <div>
+          <label for="email-final">Email</label>
+          <input id="email-final" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="err"></div>
+        <button type="submit">Join the waitlist</button>
+        <div class="micro">One email at launch, plus an early-access invite if a test spot opens. No spam, no selling your address — unsubscribe anytime.</div>
+        <div class="send-panel">
+          <p><strong>You’re on the list.</strong><br>We’ll email you the day Fridge Patrol hits the App Store and Google Play — and waitlist members get first dibs on early test builds. Tap below to send your signup so we have it:</p>
+          <a class="send-link" href="#">Send my signup</a>
+        </div>
+      </form>
+      <div class="status-line">The list just opened</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p class="f-line1">Fridge Patrol · fridgepatrol.com · A LILLOS LTD app</p>
+    <p>Expiry dates in the app are reminders you set — when in doubt, throw it out.</p>
+    <p>Fridge Patrol is a food expiry tracker and fridge, freezer, and pantry inventory app for iPhone and Android, made by LILLOS LTD. It tracks expiration dates, sends expiry alerts before food goes bad, and helps households cut food waste — a free alternative for people searching for an expiration date tracker, a pantry inventory app, or a replacement for the ZWILLING Fresh &amp; Save app.</p>
+    <p>Food-safety disclaimer: Fridge Patrol tracks dates you enter and sends reminders. It does not inspect food and cannot guarantee any item is safe or unsafe to eat. Dates are manufacturer guidance, estimates are labeled as estimates, and the date printed on the packaging always wins. Follow official food-safety guidance and use your own judgment.</p>
+    <p>Pre-launch notice: Fridge Patrol is in development and has not launched. Features, screenshots and mockups, availability, and pricing shown on this page are planned and may change before release. The phone preview on this page is a design mockup with sample items, not a screenshot of a finished app and not your data. Joining the waitlist is free and is not a purchase or a guarantee of a test spot.</p>
+    <p>Trademarks: Fridge Patrol and LILLOS LTD are names of the maker of this app. ZWILLING®, Fresh &amp; Save, App Store, Google Play, iPhone, and Android and all other product and company names mentioned are trademarks or registered trademarks of their respective owners. Their mention here is for identification and comparison only and does not imply affiliation, endorsement, or sponsorship.</p>
+    <p>Data sources: Product information from barcode scans comes from Open Food Facts (openfoodfacts.org), a community database provided under the Open Database License; it may be incomplete or incorrect — verify ingredients, allergens, and dates on the packaging. Store names, hours, and directions in “Find it near you” come from a map service and are shown without any confirmation of stock.</p>
+    <p>Waitlist privacy: Your email (and first name, if you give it) is stored only to send the launch invite and any early-access invitation described above. We do not sell waitlist addresses. You can ask to be removed at any time by contacting LILLOS LTD, and removal stops future waitlist emails.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('form.waitlist').forEach(function(form){
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.querySelector('input[name="name"]').value.trim();
+    var email = form.querySelector('input[name="email"]').value.trim();
+    var err = form.querySelector('.err');
+    var panel = form.querySelector('.send-panel');
+    err.style.display = 'none'; panel.style.display = 'none';
+    if(!email){ err.textContent = 'Enter your email so we can send the launch invite.'; err.style.display = 'block'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = 'That email doesn’t look complete — check it and try again.'; err.style.display = 'block'; return; }
+    var source = form.getAttribute('data-source') || 'general';
+    var subject = encodeURIComponent('Fridge Patrol waitlist signup');
+    var body = encodeURIComponent('Please add me to the Fridge Patrol waitlist.\n\nEmail: ' + email + (name ? '\nFirst name: ' + name : '') + '\nSource: ' + source + '\n');
+    panel.querySelector('.send-link').href = 'mailto:Joe@lillosltd.com?subject=' + subject + '&body=' + body;
+    panel.style.display = 'block';
+    panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+});
+</script>
+</body>
+</html>
