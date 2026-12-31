@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FDFDFB">
+<title>Support — List Patrol</title><meta name="description" content="List Patrol support and FAQ: accounts, assignment, linked Fridge Patrol household, deleting data. Contact Joe@lillosltd.com.">
+<meta name="robots" content="index, follow"><link rel="canonical" href="https://fridgepatrol.com/listpatrol/support/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fridge Patrol">
+<meta property="og:title" content="Support — List Patrol"><meta property="og:description" content="List Patrol support and FAQ: accounts, assignment, linked Fridge Patrol household, deleting data. Contact Joe@lillosltd.com.">
+<meta property="og:url" content="https://fridgepatrol.com/listpatrol/support/"><meta name="twitter:card" content="summary">
+<style>
+  :root{
+    /* Scandinavian Minimal (Concept 4) — same tokens as the apps */
+    --bg:#FDFDFB; --panel:#FFFFFF; --panel2:#F5F6F1; --line:#E3E6DC;
+    --text:#2B2F26; --muted:#79806F; --accent:#47613F; --accent2:#A34A28;
+    --sage:#7D9B76; --sage-card:#E8EFE2; --outline:#C7CDBB;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-underline-offset:2px}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;margin:.35em 0 .5em}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.2;margin-bottom:.5em}
+  h3{font-size:1.1rem;margin-bottom:.35em}
+  p{color:var(--muted)}
+  section{padding:64px 0}
+  /* HERO */
+  .hero{padding:72px 0 56px;background:radial-gradient(1100px 480px at 85% -10%,rgba(125,155,118,.20),transparent 60%),radial-gradient(800px 400px at 0% 110%,rgba(232,239,226,.85),transparent 60%),#FDFDFB}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  .hero-art{border-radius:var(--radius);min-height:340px;background:linear-gradient(150deg,#E8EFE2 0%,#F5F6F1 45%,#FFFFFF 100%);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+  .hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 30% 20%,rgba(125,155,118,.35),transparent 65%),radial-gradient(500px 300px at 80% 90%,rgba(71,97,63,.14),transparent 60%)}
+  .hero-art figcaption{position:relative;padding:18px;color:#2B2F26;font-size:.85rem;background:linear-gradient(transparent,rgba(253,253,251,.88));width:100%}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card .card-title{color:var(--text);font-weight:700;margin-bottom:4px}
+  form.waitlist{display:grid;gap:10px;margin-top:14px}
+  form.waitlist label{font-size:.85rem;color:var(--text);font-weight:600}
+  form.waitlist input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--outline);background:#FFFFFF;color:var(--text);font-size:1rem}
+  form.waitlist button{padding:13px 18px;border:0;border-radius:10px;background:var(--accent);color:#FFFFFF;font-weight:800;font-size:1rem;cursor:pointer}
+  form.waitlist button:hover{background:var(--sage)}
+  form.waitlist input:focus{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
+  .micro{font-size:.8rem;color:var(--muted)}
+  .status-line{margin-top:10px;font-size:.9rem;color:var(--accent);font-weight:600}
+  .send-panel{display:none;margin-top:14px;border:1px dashed var(--sage);border-radius:12px;padding:14px;background:var(--sage-card)}
+  .send-panel p{color:var(--text);font-size:.92rem;margin-bottom:10px}
+  .send-panel a{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--accent);color:#FFFFFF;font-weight:800;text-decoration:none}
+  .err{display:none;color:#A34A28;font-size:.88rem}
+  /* PHONE MOCK */
+  .phone{background:#FFFFFF;border:1px solid var(--line);box-shadow:0 12px 32px rgba(71,97,63,.10);border-radius:26px;padding:18px;max-width:340px;margin:26px auto 0}
+  .phone .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .phone .p-title{font-weight:800;color:var(--text)}
+  .phone .p-badge{background:var(--sage-card);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800}
+  .phone .p-sub{font-size:.8rem;color:var(--muted);margin-bottom:12px}
+  .phone .item{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;background:var(--panel2);margin-bottom:7px;font-size:.86rem}
+  .phone .item b{color:var(--text);font-weight:600}
+  .phone .item span{color:var(--muted);white-space:nowrap}
+  .phone .item .today{color:var(--accent2);font-weight:700}
+  .phone .p-foot{font-size:.8rem;color:var(--muted);text-align:center;padding-top:4px}
+  /* STAT */
+  .stat-num{font-size:clamp(3rem,8vw,5rem);font-weight:900;color:var(--accent);line-height:1}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cols2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:820px){.cols3,.cols2{grid-template-columns:1fr}}
+  .step-num{display:inline-block;background:var(--sage-card);color:var(--accent);font-weight:900;border-radius:999px;width:30px;height:30px;line-height:30px;text-align:center;margin-bottom:10px}
+  ul.ticks{list-style:none}
+  ul.ticks li{padding:6px 0 6px 26px;position:relative;color:var(--muted)}
+  ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.price-grid{grid-template-columns:1fr}}
+  .price{font-size:2rem;font-weight:900;color:var(--text)}
+  .note{font-size:.88rem;border-left:3px solid var(--sage);padding:10px 14px;background:var(--sage-card);color:var(--text);border-radius:0 10px 10px 0;margin:18px 0}
+  details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--panel)}
+  summary{cursor:pointer;font-weight:700;color:var(--text)}
+  details p{margin-top:8px}
+  .phrases{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .phrases span{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 13px;font-size:.88rem;color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:44px 0 60px}
+  footer p{font-size:.85rem;margin-bottom:12px}
+  footer .f-line1{color:var(--text);font-weight:700;font-size:.95rem}
+  .disc-grid{display:grid;gap:16px}
+</style></head><body>
+<section><div class="wrap" style="max-width:820px">
+<div class="eyebrow">List Patrol</div><h1>Support — List Patrol</h1>
+<p>List Patrol is in development and has not launched yet. For anything about the app, the waitlist, or your data, email <a href="mailto:Joe@lillosltd.com">Joe@lillosltd.com</a> — a person reads it.</p>
+<h2 style="margin-top:28px">Common questions</h2>
+<details><summary>Do I need an account?</summary><p>No. The grocery list works entirely on your phone with no account. Create an account only if you want to share a household list across phones.</p></details>
+<details><summary>How does assignment work?</summary><p>Tap an item and assign it to a household member. Their face (or initials) appears next to the item, and when it's checked off, the list shows who got it.</p></details>
+<details><summary>How do List Patrol and Fridge Patrol work together?</summary><p>They share one household. Items expiring or running low in Fridge Patrol can flow onto the grocery list, and checking an item off can add it to your fridge inventory. The same account works in both apps, and your member photo matches in both.</p></details>
+<details><summary>Why doesn't my photo show on my family's phones?</summary><p>Your Apple contact photo stays on your own phone by design — it is never uploaded. Each person sets their photo on their own device.</p></details>
+<details><summary>What does it cost?</summary><p>The app is free with minimal ads on secondary screens, never on the main list. A one-time $4.99 unlock removes ads. Planned pricing; final price in the store listing.</p></details>
+<details><summary>How do I delete my data or account?</summary><p>Delete the app to remove on-device data; remove your contact photo inside the app under Household. For account and shared-household data, email <a href="mailto:Joe@lillosltd.com">Joe@lillosltd.com</a> and we'll delete it. In-app account deletion is being built.</p></details>
+<details><summary>Does it show store prices or order groceries?</summary><p>Not at launch. No live prices and no ordering are claimed until they actually work.</p></details>
+<p style="margin-top:18px">See also: <a href="/listpatrol/">List Patrol overview</a> · <a href="/listpatrol/privacy/">Privacy policy</a> · <a href="/">Fridge Patrol</a></p>
+</div></section>
+<footer><div class="wrap">
+<p class="f-line1">Fridge Patrol · List Patrol · fridgepatrol.com · LILLOS LTD apps</p>
+<p><a href="/">Fridge Patrol</a> · <a href="/listpatrol/">List Patrol</a> · <a href="/listpatrol/privacy/">List Patrol privacy</a> · <a href="/listpatrol/support/">List Patrol support</a> · <a href="/privacy/">Fridge Patrol privacy</a> · <a href="/zwilling/">ZWILLING switcher guide</a></p>
+<p>Pre-launch notice: List Patrol is in development and has not launched. Features and pricing shown are planned and may change before release. App Store, Google Play, iPhone, and Android are trademarks of their respective owners; mention does not imply affiliation or endorsement.</p>
+</div></footer></body></html>
