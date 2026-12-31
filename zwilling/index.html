@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FDFDFB">
 <title>ZWILLING App Shutting Down Dec 31? Save Your Fresh &amp; Save Records First — Fridge Patrol</title>
 <meta name="description" content="The ZWILLING app stops working after December 31, 2026. Export your Fresh & Save records now, then join the Fridge Patrol waitlist — expiry tracking for fridge, freezer, and pantry, with CSV import in version one.">
 <meta name="keywords" content="ZWILLING app shutting down, ZWILLING Fresh & Save alternative, export Fresh & Save data, food expiry tracker app, fridge inventory app">
@@ -30,41 +31,44 @@
 </script>
 <style>
   :root{
-    --bg:#0a0a0a; --panel:#141414; --panel2:#1c1c1c; --line:#2a2a2a;
-    --text:#f5f2ec; --muted:#b8b2a6; --accent:#ffb03a; --accent2:#ff7847;
-    --radius:18px;
+    /* Scandinavian Minimal (Concept 4) — same tokens as the apps */
+    --bg:#FDFDFB; --panel:#FFFFFF; --panel2:#F5F6F1; --line:#E3E6DC;
+    --text:#2B2F26; --muted:#79806F; --accent:#47613F; --accent2:#A34A28;
+    --sage:#7D9B76; --sage-card:#E8EFE2; --outline:#C7CDBB;
+    --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  a{color:var(--accent)}
+  a{color:var(--accent);text-underline-offset:2px}
   .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:700}
-  h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;margin:.35em 0 .5em}
-  h2{font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.2;margin-bottom:.5em}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;margin:.35em 0 .5em}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.2;margin-bottom:.5em}
   h3{font-size:1.1rem;margin-bottom:.35em}
   p{color:var(--muted)}
   section{padding:64px 0}
-  .hero{padding:72px 0 56px;background:radial-gradient(1100px 480px at 85% -10%,rgba(255,176,58,.16),transparent 60%),radial-gradient(800px 400px at 0% 110%,rgba(255,120,71,.10),transparent 60%),#0a0a0a}
+  .hero{padding:72px 0 56px;background:radial-gradient(1100px 480px at 85% -10%,rgba(125,155,118,.20),transparent 60%),radial-gradient(800px 400px at 0% 110%,rgba(232,239,226,.85),transparent 60%),#FDFDFB}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .card .card-title{color:var(--text);font-weight:700;margin-bottom:4px}
   form.waitlist{display:grid;gap:10px;margin-top:14px}
   form.waitlist label{font-size:.85rem;color:var(--text);font-weight:600}
-  form.waitlist input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d0d0d;color:var(--text);font-size:1rem}
-  form.waitlist button{padding:13px 18px;border:0;border-radius:10px;background:var(--accent);color:#171106;font-weight:800;font-size:1rem;cursor:pointer}
-  form.waitlist button:hover{background:#ffc063}
+  form.waitlist input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--outline);background:#FFFFFF;color:var(--text);font-size:1rem}
+  form.waitlist button{padding:13px 18px;border:0;border-radius:10px;background:var(--accent);color:#FFFFFF;font-weight:800;font-size:1rem;cursor:pointer}
+  form.waitlist button:hover{background:var(--sage)}
+  form.waitlist input:focus{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
   .micro{font-size:.8rem;color:var(--muted)}
-  .status-line{margin-top:10px;font-size:.9rem;color:var(--accent)}
-  .send-panel{display:none;margin-top:14px;border:1px dashed var(--accent);border-radius:12px;padding:14px;background:#171207}
+  .status-line{margin-top:10px;font-size:.9rem;color:var(--accent);font-weight:600}
+  .send-panel{display:none;margin-top:14px;border:1px dashed var(--sage);border-radius:12px;padding:14px;background:var(--sage-card)}
   .send-panel p{color:var(--text);font-size:.92rem;margin-bottom:10px}
-  .send-panel a{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--accent);color:#171106;font-weight:800;text-decoration:none}
-  .err{display:none;color:#ff8f8f;font-size:.88rem}
+  .send-panel a{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--accent);color:#FFFFFF;font-weight:800;text-decoration:none}
+  .err{display:none;color:#A34A28;font-size:.88rem}
   .cols2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
   @media(max-width:820px){.cols2{grid-template-columns:1fr}}
-  .step-num{display:inline-block;background:var(--accent);color:#171106;font-weight:900;border-radius:999px;width:30px;height:30px;line-height:30px;text-align:center;margin-bottom:10px}
+  .step-num{display:inline-block;background:var(--sage-card);color:var(--accent);font-weight:900;border-radius:999px;width:30px;height:30px;line-height:30px;text-align:center;margin-bottom:10px}
   ul.ticks{list-style:none}
   ul.ticks li{padding:6px 0 6px 26px;position:relative;color:var(--muted)}
   ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
-  .note{font-size:.88rem;border-left:3px solid var(--accent);padding:10px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:18px 0}
+  .note{font-size:.88rem;border-left:3px solid var(--sage);padding:10px 14px;background:var(--sage-card);color:var(--text);border-radius:0 10px 10px 0;margin:18px 0}
   details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--panel)}
   summary{cursor:pointer;font-weight:700;color:var(--text)}
   details p{margin-top:8px}
@@ -138,7 +142,7 @@
 </section>
 
 <!-- FAQ -->
-<section style="background:#0e0e0e">
+<section style="background:#F5F6F1">
   <div class="wrap">
     <h2>Questions</h2>
     <details>
